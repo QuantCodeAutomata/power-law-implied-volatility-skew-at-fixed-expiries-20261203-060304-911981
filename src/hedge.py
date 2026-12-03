@@ -99,6 +99,45 @@ def pathwise_hedge_terms(
     return terms + hedge_gain
 
 
+def hedge_wealth_path(
+    t: np.ndarray,
+    S: np.ndarray,
+    idx_tn: int,
+    K_n: np.ndarray,
+    K_n_prime: np.ndarray,
+    w_n: np.ndarray,
+    sigma_tn: np.ndarray,
+    T: float,
+    D_n: np.ndarray,
+) -> np.ndarray:
+    """Mark-to-market wealth X_u^n of the n-th zero-cost hedge for u in [t_n, T].
+
+    X_u^n = D_n - P_u(T,K_n) + w_n C_u(T,K'_n) + int_{t_n}^u (Delta_put - w_n
+    Delta_call) dS_s (paper, Section 2.2: "the market value of the n-th
+    hedge"), using the frozen volatility ``sigma_tn`` both to mark the option
+    book to market and to compute the Black-Scholes delta, consistently with
+    the frozen-volatility hedge of Section 2.1. By construction X_{t_n}^n = 0
+    (zero-cost at inception, since D_n - P_tn + w_n C_tn = 0) and X_T^n =
+    D_n + R_n = Pi^n, matching ``pathwise_hedge_terms`` at the terminal date.
+    Returns an array of shape (n_paths, idx_T - idx_tn + 1).
+    """
+    idx_T = len(t) - 1
+    n_paths = S.shape[0]
+    wealth = np.zeros((n_paths, idx_T - idx_tn + 1))
+    hedge_gain = np.zeros(n_paths)
+    for j, k in enumerate(range(idx_tn, idx_T + 1)):
+        tau = T - t[k]
+        P_u = bs.put_price(S[:, k], K_n, tau, sigma_tn)
+        C_u = bs.call_price(S[:, k], K_n_prime, tau, sigma_tn)
+        wealth[:, j] = D_n - P_u + w_n * C_u + hedge_gain
+        if k < idx_T:
+            delta_put = bs.put_delta(S[:, k], K_n, tau, sigma_tn)
+            delta_call = bs.call_delta(S[:, k], K_n_prime, tau, sigma_tn)
+            dS = S[:, k + 1] - S[:, k]
+            hedge_gain = hedge_gain + (delta_put - w_n * delta_call) * dS
+    return wealth
+
+
 def weighted_holder_seminorm(values: np.ndarray, t: np.ndarray, order: float, subsample: int = 300) -> float:
     """[values]_{order;[t0,t1]} = sup_{u<v} |values_v - values_u| / |v-u|^order.
 

@@ -87,6 +87,25 @@ def vega(spot: np.ndarray, strike: np.ndarray, tau: np.ndarray, vol: np.ndarray)
     return out
 
 
+def effective_vol(t: np.ndarray, V_t: np.ndarray, idx_start: int, idx_end: int) -> float:
+    """Root-mean-square volatility of a deterministic variance path on [t[idx_start], t[idx_end]].
+
+    Under a purely time-deterministic (non-stochastic) instantaneous variance
+    ``V_t``, ``log S_T - log S_u ~ N(-0.5 I, I)`` with ``I = int_u^T V_s ds``
+    regardless of the shape of ``V`` on the interval (standard Gaussian GBM
+    identity, e.g. Hull, Options Futures and Other Derivatives). Hence the
+    Black-Scholes formula with a flat ``sqrt(I / (T-u))`` volatility prices
+    the option exactly; used for the closed-form Setup A of Experiment 4
+    (paper, Section 2.2, deterministic bound on the weighted seminorm G).
+    """
+    t_seg = t[idx_start:idx_end + 1]
+    V_seg = V_t[idx_start:idx_end + 1]
+    duration = t_seg[-1] - t_seg[0]
+    assert duration > 0.0, "idx_end must be strictly after idx_start"
+    integral = np.trapz(V_seg, t_seg)
+    return float(np.sqrt(integral / duration))
+
+
 def mc_call_put_price(S_T: np.ndarray, strikes: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """Conditional Monte Carlo call/put prices E[(S_T-K)^+], E[(K-S_T)^+] (paper, eq. 3.2).
 

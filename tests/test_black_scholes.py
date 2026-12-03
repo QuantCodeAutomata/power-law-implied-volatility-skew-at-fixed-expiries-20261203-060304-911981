@@ -71,6 +71,37 @@ def test_implied_vol_round_trip():
     assert np.allclose(iv, true_vol, atol=1e-4)
 
 
+def test_effective_vol_constant_variance_recovers_the_constant():
+    t = np.linspace(0.0, 1.0, 101)
+    V = np.full_like(t, 0.04)  # constant variance 0.2**2
+    v_eff = bs.effective_vol(t, V, 0, 100)
+    assert np.isclose(v_eff, 0.2, atol=1e-10)
+
+
+def test_effective_vol_is_order_invariant_rms_average():
+    """The RMS identity does not depend on the shape of V inside the window,
+    only on its time integral (Gaussian log-return identity, Hull)."""
+    t = np.linspace(0.0, 1.0, 101)
+    V_a = 0.01 + 0.03 * (t < 0.5)  # low-then-high variance
+    V_b = 0.01 + 0.03 * (t >= 0.5)  # high-then-low variance, same integral
+    v_a = bs.effective_vol(t, V_a, 0, 100)
+    v_b = bs.effective_vol(t, V_b, 0, 100)
+    # atol reflects the trapezoidal-rule discretisation error at the jump
+    # discontinuity of V (O(dt) with dt = 0.01 here), not a modelling error.
+    assert np.isclose(v_a, v_b, atol=2e-3)
+
+
+def test_effective_vol_rejects_empty_window():
+    t = np.array([0.0, 1.0])
+    V = np.array([0.04, 0.04])
+    try:
+        bs.effective_vol(t, V, 0, 0)
+        raised = False
+    except AssertionError:
+        raised = True
+    assert raised
+
+
 def test_mc_call_put_price_matches_closed_form_under_gbm(rng):
     spot0, vol, T = 100.0, 0.2, 0.5
     n_paths = 200_000

@@ -1,0 +1,75 @@
+{
+  "experiment": "exp2",
+  "full_config": false,
+  "H": 0.30000000000000004,
+  "p": 0.1,
+  "q": 0.2,
+  "T1": 1.0,
+  "n_outer_paths": 8,
+  "n0": 10,
+  "n_max": 20,
+  "holder_seminorm_U": {
+    "0.35": {
+      "mean": 3.297946086730335,
+      "max": 4.47365934042768,
+      "all_finite": true
+    },
+    "0.4": {
+      "mean": 4.04458526915856,
+      "max": 5.830615599315489,
+      "all_finite": true
+    },
+    "0.45": {
+      "mean": 4.982195592313845,
+      "max": 7.599165622595459,
+      "all_finite": true
+    }
+  },
+  "holder_seminorm_sigma": {
+    "0.35": {
+      "mean": 0.2808693737460298,
+      "max": 0.423806555586226,
+      "all_finite": true
+    },
+    "0.4": {
+      "mean": 0.34699842021883065,
+      "max": 0.5523561196899235,
+      "all_finite": true
+    },
+    "0.45": {
+      "mean": 0.4321192770932579,
+      "max": 0.7198975073353604,
+      "all_finite": true
+    }
+  },
+  "holder_seminorm_V": {
+    "0.35": {
+      "mean": 0.10333377038626948,
+      "max": 0.15998387064231798,
+      "all_finite": true
+    },
+    "0.4": {
+      "mean": 0.12738233705056184,
+      "max": 0.2085103895543362,
+      "all_finite": true
+    },
+    "0.45": {
+      "mean": 0.1575209451095126,
+      "max": 0.2717560362650762,
+      "all_finite": true
+    }
+  },
+  "expected_n_pulses_theory": 10.0,
+  "mean_n_pulses_empirical": 10.25,
+  "skew_alpha_hat_mean": -0.18973266826041077,
+  "skew_alpha_star_theory": -0.046296296296296294,
+  "skew_alpha_sign_matches": true,
+  "skew_sigma_star_hat_mean": 0.18066053869354878,
+  "skew_sigma_star_theory": 0.2,
+  "X_tN_mean_at_Nmax": -0.00012142892185783153,
+  "X_tN_mean_max_abs_over_N": 0.00040924698436484625,
+  "X_tN_neg_part_mean_first": 0.0,
+  "X_tN_neg_part_mean_last": 0.0003270163619098501,
+  "X_tN_terminal_frac_positive": 0.625,
+  "X_tN_frac_increasing_second_half": 0.5
+}

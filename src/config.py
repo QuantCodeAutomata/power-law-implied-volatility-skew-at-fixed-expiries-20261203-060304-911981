@@ -54,10 +54,16 @@ EXP2_N_OUTER_PATHS_PAPER = 10000  # paper data_requirements: "10,000+" Monte Car
 EXP2_N_OUTER_PATHS_RUN = 250  # executed outer Monte Carlo paths, reduced to fit the time budget
 EXP2_N_OUTER_STEPS = 2000  # fine time-grid steps on [0, L]
 EXP2_N_SKEW_VALIDATION_PATHS = 15  # outer paths used for the implied-volatility skew fit
-EXP2_N_INNER_PATHS_RUN = 800  # nested Monte Carlo sample for conditional option prices
+EXP2_N_INNER_PATHS_RUN = 30000  # nested Monte Carlo sample for conditional option prices in the skew fit
 EXP2_N_INNER_STEPS = 20  # inner-path Euler substeps from the observation time to T1
 EXP2_HOLDER_ORDERS = (0.35, 0.4, 0.45)  # orders gamma < 1/2 tested for Hoelder continuity (Thm 4.1 i)
-EXP2_SKEW_M = 2.0  # cutoff M for sup_{|z|<=M} in the skew expansion (paper, eq. 4.9); not specified
+# Cutoff M for sup_{|z|<=M} in the skew expansion (paper, eq. 4.9); not specified numerically.
+# Kept narrow (M=0.6) so that at theta=0.08 the strikes stay within a few
+# conditional standard deviations of the spot: wider M makes the nested-MC
+# call/put prices too noise-dominated to invert reliably (verified on a slice).
+EXP2_SKEW_M = 0.6
+EXP2_SKEW_N_Z = 5  # number of log-moneyness points used in the local linear skew fit
+EXP2_SKEW_THETA = 0.08  # time-to-expiry theta=T1-t used to evaluate the skew fit; not specified in the paper
 
 # Experiment 3: almost-every-maturity restriction (paper, Theorem 3.1, Corollary 3.2) --
 EXP3_H = 0.3  # skew exponent H tested against the model's Hoelder order (paper, Theorem 3.1)

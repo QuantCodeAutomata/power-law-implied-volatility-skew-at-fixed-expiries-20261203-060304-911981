@@ -1,5 +1,6 @@
 import numpy as np
 
+from src import black_scholes as bs
 from src import hedge, pulse_model as pm, smooth_vol_model as svm
 
 
@@ -79,6 +80,36 @@ def test_weighted_holder_seminorm_finite_for_smooth_path():
     seminorm = hedge.weighted_holder_seminorm(values, t, order=0.4)
     assert np.isfinite(seminorm)
     assert seminorm > 0.0
+
+
+def test_hedge_wealth_path_zero_at_inception_and_matches_terminal_terms():
+    """X_{t_n}^n = 0 at inception and X_T^n = D_n + R_n = Pi^n (paper, Section 2.2)."""
+    rng = np.random.default_rng(5)
+    t = np.linspace(0.0, 1.0, 101)
+    sigma_tn = np.array([0.2, 0.2])
+    S0 = np.full(2, 100.0)
+    dW = rng.normal(0.0, np.sqrt(t[1] - t[0]), size=(2, 100))
+    log_S = np.empty((2, 101))
+    log_S[:, 0] = np.log(S0)
+    for k in range(100):
+        log_S[:, k + 1] = log_S[:, k] + sigma_tn[0] * dW[:, k] - 0.5 * sigma_tn[0] ** 2 * (t[1] - t[0])
+    S = np.exp(log_S)
+    idx_tn = 60
+    K_n = np.array([90.0, 90.0])
+    K_n_prime = np.array([110.0, 110.0])
+    w_n = np.array([0.9, 0.9])
+    # D_n must be the actual zero-cost premium at inception, i.e. P_tn(T,K_n)
+    # - w_n C_tn(T,K'_n) with the frozen volatility, matching the docstring's
+    # zero-cost identity X_{t_n}^n = D_n - P_tn + w_n C_tn = 0 (Section 2.2).
+    tau_tn = 1.0 - t[idx_tn]
+    D_n = bs.put_price(S[:, idx_tn], K_n, tau_tn, sigma_tn) - w_n * bs.call_price(S[:, idx_tn], K_n_prime, tau_tn, sigma_tn)
+    wealth = hedge.hedge_wealth_path(t, S, idx_tn, K_n, K_n_prime, w_n, sigma_tn, T=1.0, D_n=D_n)
+    assert wealth.shape == (2, 101 - idx_tn)
+    assert np.allclose(wealth[:, 0], 0.0, atol=1e-10)  # zero-cost at inception
+    terminal_direct = hedge.pathwise_hedge_terms(
+        t, S, idx_tn, idx_T=100, K_n=K_n, K_n_prime=K_n_prime, w_n=w_n, sigma_tn=sigma_tn, T=1.0
+    ) + D_n
+    assert np.allclose(wealth[:, -1], terminal_direct, atol=1e-10)
 
 
 def test_weighted_G_finite_and_positive():
