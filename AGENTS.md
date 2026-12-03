@@ -58,7 +58,7 @@ python -m exp.exp4 [--full]
 
 - All experiment parameters live in `src/config.py` as module-level
   `UPPER_CASE` constants, grouped by experiment, each with a one-line source
-  comment. A reduced, time-budget-fitting value and the paper-scale value
+  comment. A reduced, time-limit-fitting value and the paper-scale value
   are kept side by side (`*_RUN` vs `*_PAPER`); the method-defining
   parameters (`H`, `H0`, `p`, `q`, pulse shape, response function, window
   definitions) are identical between the two.

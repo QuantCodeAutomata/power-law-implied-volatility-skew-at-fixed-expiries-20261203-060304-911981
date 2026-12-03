@@ -27,7 +27,7 @@ python -m pytest
 ## Experiments
 
 ```bash
-python -m exp.exp1          # reduced configuration (fits the replication's time budget)
+python -m exp.exp1          # reduced configuration (fits the replication's time limit)
 python -m exp.exp1 --full   # paper-scale configuration
 python -m exp.exp2
 python -m exp.exp2 --full

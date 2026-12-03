@@ -160,8 +160,8 @@ Artifacts: `results/exp4_summary.json`, `results/exp4_admissibility.png`.
 
 ## Not reproduced
 
-Nothing to report: every table, figure and qualitative claim listed under
-"research objectives" and "expected outcomes" for the four selected
-experiments was attempted and is covered by a metric above, either
-reproduced, partially reproduced (with an identified cause), or reproduced
-only qualitatively because of the reduced executed scale.
+Nothing to report: every table, figure and qualitative claim the paper
+states for these four constructions (Sections 2.1, 2.2, 3, 4) was attempted
+and is covered by a metric above, either reproduced, partially reproduced
+(with an identified cause), or reproduced only qualitatively because of the
+reduced executed scale.
