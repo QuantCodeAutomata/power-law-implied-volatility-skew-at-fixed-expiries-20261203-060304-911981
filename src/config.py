@@ -29,13 +29,13 @@ EXP1_EPS = 0.5  # response amplitude epsilon in (0,1) (paper, eq. 4.13)
 EXP1_C = 0.5  # strike-distance constant c>0 (paper, Section 2.1); not specified in the paper
 EXP1_N0 = 10  # first trading-date index n0 (paper, Section 2.1, "n0 large enough")
 EXP1_NMAX_PAPER = 2000  # paper envisions N -> infinity (Theorem 3.1-type asymptotics)
-EXP1_NMAX_RUN = 150  # executed upper trading-date index, reduced to fit the time limit
+EXP1_NMAX_RUN = 800  # executed upper trading-date index, reduced to fit the time limit
 EXP1_N_OUTER_PATHS_PAPER = 10000  # paper data_requirements: "10,000+" Monte Carlo paths
-EXP1_N_OUTER_PATHS_RUN = 250  # executed outer Monte Carlo paths, reduced to fit the time limit
+EXP1_N_OUTER_PATHS_RUN = 3000  # executed outer Monte Carlo paths, reduced to fit the time limit
 EXP1_N_OUTER_STEPS = 2000  # fine time-grid steps on [0, T1] for path/Hoelder resolution
 EXP1_N_VALIDATION_PATHS = 15  # outer paths used for the independent nested-MC D_n check
 EXP1_N_INNER_PATHS_PAPER = 5000  # paper-scale nested Monte Carlo sample per D_n estimate
-EXP1_N_INNER_PATHS_RUN = 800  # executed nested Monte Carlo sample, reduced to fit the time limit
+EXP1_N_INNER_PATHS_RUN = 2000  # executed nested Monte Carlo sample, reduced to fit the time limit
 EXP1_N_INNER_STEPS = 20  # inner-path Euler substeps from t_n to T1
 
 # Experiment 2: volatility pulse model with prescribed deadline (paper, Section 4) --
