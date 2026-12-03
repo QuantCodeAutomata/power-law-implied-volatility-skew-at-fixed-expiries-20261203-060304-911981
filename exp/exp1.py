@@ -110,9 +110,9 @@ def run(full: bool = False) -> dict:
     frac_increasing_tail = float(np.mean(Y[-1] > Y[len(n_values) // 2]))
     mean_Y_path = np.mean(Y, axis=1)
 
-    # Validation: independent nested-MC estimate of D_n vs the asymptotic formula,
-    # on a small subset of paths and n-values (paper uncertainty: "computationally
-    # expensive"; only a validation subsample is checked, see src/config.py).
+    # Validation: independent nested-MC estimate of D_n vs the asymptotic formula.
+    # Nested conditional Monte Carlo pricing is costly, so only a validation
+    # subsample of paths and n-values is checked (see src/config.py).
     n_val_paths = min(cfg.EXP1_N_VALIDATION_PATHS, n_outer_paths)
     val_n_indices = np.unique(np.linspace(0, len(n_values) - 1, 5).astype(int))
     val_rng = np.random.default_rng(cfg.RANDOM_SEED + 1)

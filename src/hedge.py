@@ -138,6 +138,77 @@ def hedge_wealth_path(
     return wealth
 
 
+def hedge_wealth_path_deterministic_vol(
+    t: np.ndarray,
+    S: np.ndarray,
+    V_det: np.ndarray,
+    idx_tn: int,
+    K_n: np.ndarray,
+    K_n_prime: np.ndarray,
+    w_n: np.ndarray,
+    sigma_tn: float,
+    T: float,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Mark-to-market wealth of the n-th hedge under a time-deterministic true variance.
+
+    Used for the deterministically-bounded Setup A of Experiment 4 (paper,
+    Section 2.2, Theorem 2.1(ii)). Unlike ``hedge_wealth_path`` (which prices
+    and hedges with the same frozen volatility, exact when the realised
+    model's own frozen-vol approximation defines the true price, e.g. the
+    pulse model's asymptotic premium), here the market value at each later
+    date ``u`` is the TRUE conditional Black-Scholes price obtained by
+    integrating the deterministic variance from ``u`` to ``T``
+    (``bs.effective_vol``, exact under a purely time-deterministic variance),
+    while the hedge instrument itself still uses the frozen volatility
+    ``sigma_tn = sqrt(V_det[idx_tn])`` fixed at inception (paper, Section
+    2.1: "delta-hedging with frozen volatility sigma_{t_n}"). The mismatch
+    between the frozen hedging vol and the true, time-varying effective vol
+    is exactly the source of the (here bounded) hedging error R_n. D_n is
+    computed internally from the true price at t_n, so wealth is zero-cost
+    at inception by construction, as in ``hedge_wealth_path``.
+
+    ``V_det`` is 1-D (shared deterministic variance path, ``smooth_vol_model
+    .simulate_deterministic_vol_grid``); ``S`` is ``(n_paths, len(t))``.
+    """
+    idx_T = len(t) - 1
+    n_paths = S.shape[0]
+    # Cumulative integral of V, precomputed once: effective_vol(t,V,k,idx_T)
+    # = sqrt((cum_V[idx_T]-cum_V[k])/(t[idx_T]-t[k])). Computing this in O(1)
+    # per step (rather than re-integrating V from scratch at every k, as a
+    # naive per-step call to ``bs.effective_vol`` would) keeps the whole
+    # function O(idx_T - idx_tn) instead of O((idx_T - idx_tn)^2), needed
+    # since Experiment 4 calls this once per trading date n up to n_max.
+    cum_V = np.concatenate(([0.0], np.cumsum(0.5 * (V_det[1:] + V_det[:-1]) * np.diff(t))))
+
+    def _eff_vol(k: int) -> float:
+        duration = t[idx_T] - t[k]
+        return float(np.sqrt((cum_V[idx_T] - cum_V[k]) / duration))
+
+    tau_tn = T - t[idx_tn]
+    vol_tn_true = _eff_vol(idx_tn)
+    D_n = (bs.put_price(S[:, idx_tn], K_n, tau_tn, vol_tn_true)
+           - w_n * bs.call_price(S[:, idx_tn], K_n_prime, tau_tn, vol_tn_true))
+
+    wealth = np.zeros((n_paths, idx_T - idx_tn + 1))
+    hedge_gain = np.zeros(n_paths)
+    for j, k in enumerate(range(idx_tn, idx_T + 1)):
+        tau = T - t[k]
+        if tau > 1e-12 and k < idx_T:
+            vol_true = _eff_vol(k)
+            P_u = bs.put_price(S[:, k], K_n, tau, vol_true)
+            C_u = bs.call_price(S[:, k], K_n_prime, tau, vol_true)
+        else:
+            P_u = np.maximum(K_n - S[:, k], 0.0)
+            C_u = np.maximum(S[:, k] - K_n_prime, 0.0)
+        wealth[:, j] = D_n - P_u + w_n * C_u + hedge_gain
+        if k < idx_T:
+            delta_put = bs.put_delta(S[:, k], K_n, tau, sigma_tn)
+            delta_call = bs.call_delta(S[:, k], K_n_prime, tau, sigma_tn)
+            dS = S[:, k + 1] - S[:, k]
+            hedge_gain = hedge_gain + (delta_put - w_n * delta_call) * dS
+    return wealth, D_n
+
+
 def weighted_holder_seminorm(values: np.ndarray, t: np.ndarray, order: float, subsample: int = 300) -> float:
     """[values]_{order;[t0,t1]} = sup_{u<v} |values_v - values_u| / |v-u|^order.
 

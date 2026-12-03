@@ -72,15 +72,22 @@ EXP3_L = 1.0  # horizon L (years); not specified in the paper
 EXP3_KAPPA = 5.0  # OU mean-reversion speed of the log-vol factor; not specified in the paper
 EXP3_NU = 0.35  # OU diffusion coefficient of the log-vol factor; not specified in the paper
 EXP3_SIGMA0 = 0.2  # base volatility level; not specified in the paper
-EXP3_M_VALUE = 2.0  # cutoff M for sup_{|z|<=M} in (3.3); not specified in the paper
+EXP3_M_VALUE = 0.3  # cutoff M for sup_{|z|<=M} in (3.3); not specified in the paper, chosen
+# so that the tested strikes S*exp(z*sqrt(theta)) stay within a few EXP3_SIGMA0-scaled
+# standard deviations of the money across the EXP3_THETA_GRID, keeping the nested-MC
+# option prices away from the numerically unstable deep-OTM / near-zero-vega regime
 EXP3_N_PATHS_PAPER = 10000  # paper data_requirements: "10,000+" Monte Carlo paths
 EXP3_N_PATHS_RUN = 6  # executed outer realisations, reduced to fit the time budget
 EXP3_N_EXPIRIES_PAPER = 1000  # paper: "100-1000 equally spaced points"
 EXP3_N_EXPIRIES_RUN = 24  # executed sampled expiries T_k, reduced to fit the time budget
 EXP3_THETA_GRID = (0.12, 0.08, 0.05, 0.03, 0.02, 0.01)  # decreasing theta for the decay-rate regression
 EXP3_N_OUTER_STEPS = 4000  # fine time-grid steps on [0, L]
-EXP3_N_INNER_PATHS = 1500  # nested Monte Carlo sample per (path, expiry, theta) conditional price
+EXP3_N_INNER_PATHS = 20000  # nested Monte Carlo sample per (path, expiry, theta) conditional
+# price; raised from an initial 1500 because the implied-vol inversion noise at that sample
+# size swamped the theta^beta decay signal the regression must resolve (not specified in the
+# paper, which leaves the inner sample size to the experimenter)
 EXP3_N_INNER_STEPS = 12  # inner-path Euler substeps per conditional pricing call
+EXP3_N_Z = 5  # number of log-moneyness points in [-M, M] used for the sup_{|z|<=M} estimate
 
 # Experiment 4: admissibility of the summed hedge (paper, Section 2.2, Theorem 2.1) --
 # Setup A: deterministic, bounded spot variance (G deterministically bounded).
@@ -114,3 +121,7 @@ EXP4B_NMAX_RUN = 150
 EXP4B_N_PATHS_PAPER = 10000
 EXP4B_N_PATHS_RUN = 250
 EXP4B_N_OUTER_STEPS = 2000
+# Sample sizes at which the running mean of G is re-estimated, to probe
+# E[G] = infinity via a mean that keeps growing instead of stabilising
+# (paper, Section 4).
+EXP4B_G_SAMPLE_SIZES = (25, 50, 100, 150, 250)

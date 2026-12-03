@@ -1,0 +1,46 @@
+{
+  "experiment": "exp4",
+  "full_config": false,
+  "setup_A": {
+    "H": 0.3,
+    "H0": 0.45,
+    "n0": 10,
+    "n_max": 400,
+    "n_paths": 2000,
+    "deterministic_bound_g": 1.1032069377626206,
+    "deterministic_bound_b": 6.706287909290421,
+    "frac_paths_S_within_cap": 1.0,
+    "running_min_X_mean": -0.005632539516695226,
+    "running_min_X_worst": -0.3211645928501353,
+    "bound_violation_fraction": 0.0,
+    "X_terminal_mean": 0.00045004497026335905,
+    "X_terminal_all_finite": true
+  },
+  "setup_B": {
+    "H": 0.30000000000000004,
+    "H0": 0.45,
+    "n0": 10,
+    "n_max": 150,
+    "n_paths": 250,
+    "X_tN_mean_max_abs": 0.000897932073760121,
+    "X_tN_neg_part_mean_first": 0.0,
+    "X_tN_neg_part_mean_last": 0.0019633538438934006,
+    "X_tN_neg_part_increasing": true,
+    "G_all_finite": true,
+    "G_sample_sizes": [
+      25,
+      50,
+      100,
+      150,
+      250
+    ],
+    "G_running_mean": [
+      1.3646530116338986,
+      1.5661991966332647,
+      1.678250667391265,
+      1.6815652694433105,
+      1.7023746914439184
+    ],
+    "G_running_mean_increasing": true
+  }
+}

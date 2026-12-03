@@ -5,71 +5,71 @@
   "p": 0.1,
   "q": 0.2,
   "T1": 1.0,
-  "n_outer_paths": 8,
+  "n_outer_paths": 250,
   "n0": 10,
-  "n_max": 20,
+  "n_max": 150,
   "holder_seminorm_U": {
     "0.35": {
-      "mean": 3.297946086730335,
-      "max": 4.47365934042768,
+      "mean": 3.3595485976495048,
+      "max": 9.046118568632991,
       "all_finite": true
     },
     "0.4": {
-      "mean": 4.04458526915856,
-      "max": 5.830615599315489,
+      "mean": 4.2035301585305245,
+      "max": 11.065069035588868,
       "all_finite": true
     },
     "0.45": {
-      "mean": 4.982195592313845,
-      "max": 7.599165622595459,
+      "mean": 5.336488114497021,
+      "max": 14.79442413421265,
       "all_finite": true
     }
   },
   "holder_seminorm_sigma": {
     "0.35": {
-      "mean": 0.2808693737460298,
-      "max": 0.423806555586226,
+      "mean": 0.28576215205526256,
+      "max": 0.7143713605677973,
       "all_finite": true
     },
     "0.4": {
-      "mean": 0.34699842021883065,
-      "max": 0.5523561196899235,
+      "mean": 0.3620045766313836,
+      "max": 0.9551420658634958,
       "all_finite": true
     },
     "0.45": {
-      "mean": 0.4321192770932579,
-      "max": 0.7198975073353604,
+      "mean": 0.4649087332087536,
+      "max": 1.27706178654317,
       "all_finite": true
     }
   },
   "holder_seminorm_V": {
     "0.35": {
-      "mean": 0.10333377038626948,
-      "max": 0.15998387064231798,
+      "mean": 0.11615734208793854,
+      "max": 0.3148511839990169,
       "all_finite": true
     },
     "0.4": {
-      "mean": 0.12738233705056184,
-      "max": 0.2085103895543362,
+      "mean": 0.14728574160391764,
+      "max": 0.4209681783510527,
       "all_finite": true
     },
     "0.45": {
-      "mean": 0.1575209451095126,
-      "max": 0.2717560362650762,
+      "mean": 0.1890419663918733,
+      "max": 0.5628506932492812,
       "all_finite": true
     }
   },
   "expected_n_pulses_theory": 10.0,
-  "mean_n_pulses_empirical": 10.25,
-  "skew_alpha_hat_mean": -0.18973266826041077,
+  "mean_n_pulses_empirical": 10.152,
+  "skew_alpha_hat_mean": -0.08282670870033929,
   "skew_alpha_star_theory": -0.046296296296296294,
   "skew_alpha_sign_matches": true,
-  "skew_sigma_star_hat_mean": 0.18066053869354878,
+  "skew_sigma_star_hat_mean": 0.1972685729959171,
   "skew_sigma_star_theory": 0.2,
-  "X_tN_mean_at_Nmax": -0.00012142892185783153,
-  "X_tN_mean_max_abs_over_N": 0.00040924698436484625,
+  "X_tN_mean_at_Nmax": -0.0007578931443599441,
+  "X_tN_mean_max_abs_over_N": 0.0007582214061360174,
   "X_tN_neg_part_mean_first": 0.0,
-  "X_tN_neg_part_mean_last": 0.0003270163619098501,
-  "X_tN_terminal_frac_positive": 0.625,
-  "X_tN_frac_increasing_second_half": 0.5
+  "X_tN_neg_part_mean_last": 0.0016963461314185573,
+  "X_tN_terminal_frac_positive": 0.556,
+  "X_tN_frac_increasing_second_half": 0.56
 }

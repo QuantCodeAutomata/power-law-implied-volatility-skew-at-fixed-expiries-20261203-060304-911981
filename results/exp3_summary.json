@@ -1,0 +1,21 @@
+{
+  "experiment": "exp3",
+  "full_config": false,
+  "H": 0.3,
+  "gamma": 0.45,
+  "n_paths": 6,
+  "n_expiries": 24,
+  "theta_grid": [
+    0.12,
+    0.08,
+    0.05,
+    0.03,
+    0.02,
+    0.01
+  ],
+  "mean_beta": 0.4676258540706052,
+  "median_beta": 0.4662987971984506,
+  "frac_beta_greater_than_H": 0.9583333333333334,
+  "frac_power_law_holds_beta_leq_H": 0.041666666666666664,
+  "n_valid_beta_estimates": 144
+}

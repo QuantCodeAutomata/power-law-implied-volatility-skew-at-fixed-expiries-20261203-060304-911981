@@ -112,6 +112,40 @@ def test_hedge_wealth_path_zero_at_inception_and_matches_terminal_terms():
     assert np.allclose(wealth[:, -1], terminal_direct, atol=1e-10)
 
 
+def test_hedge_wealth_path_deterministic_vol_zero_at_inception():
+    rng = np.random.default_rng(6)
+    grid = svm.simulate_deterministic_vol_grid(20, 0.0, 1.0, 400, sigma0=0.2, amplitude=0.3, period=1.0, rng=rng)
+    t, S, V = grid["t"], grid["S"], grid["V"][0]
+    idx_tn = 300
+    S_tn = S[:, idx_tn]
+    K_n, K_n_prime, w_n = hedge.strikes(S_tn, c=0.5, n=np.full(20, 50))
+    sigma_tn = float(np.sqrt(V[idx_tn]))
+    wealth, D_n = hedge.hedge_wealth_path_deterministic_vol(t, S, V, idx_tn, K_n, K_n_prime, w_n, sigma_tn, T=1.0)
+    assert np.allclose(wealth[:, 0], 0.0, atol=1e-8)
+    assert np.all(np.isfinite(D_n))
+
+
+def test_hedge_wealth_path_deterministic_vol_matches_frozen_when_vol_constant():
+    # With amplitude=0 the deterministic variance is flat, so the "true"
+    # effective vol equals the frozen vol everywhere and the two wealth
+    # computations (true-price vs frozen-price) must agree.
+    rng = np.random.default_rng(7)
+    grid = svm.simulate_deterministic_vol_grid(10, 0.0, 1.0, 300, sigma0=0.2, amplitude=0.0, period=1.0, rng=rng)
+    t, S, V = grid["t"], grid["S"], grid["V"][0]
+    idx_tn = 200
+    S_tn = S[:, idx_tn]
+    K_n, K_n_prime, w_n = hedge.strikes(S_tn, c=0.5, n=np.full(10, 50))
+    sigma_tn_arr = np.full(10, np.sqrt(V[idx_tn]))
+    tau_tn = 1.0 - t[idx_tn]
+    D_n_frozen = bs.put_price(S_tn, K_n, tau_tn, sigma_tn_arr) - w_n * bs.call_price(S_tn, K_n_prime, tau_tn, sigma_tn_arr)
+    wealth_frozen = hedge.hedge_wealth_path(t, S, idx_tn, K_n, K_n_prime, w_n, sigma_tn_arr, T=1.0, D_n=D_n_frozen)
+    wealth_true, D_n_true = hedge.hedge_wealth_path_deterministic_vol(
+        t, S, V, idx_tn, K_n, K_n_prime, w_n, float(np.sqrt(V[idx_tn])), T=1.0
+    )
+    assert np.allclose(D_n_true, D_n_frozen, atol=1e-10)
+    assert np.allclose(wealth_true, wealth_frozen, atol=1e-8)
+
+
 def test_weighted_G_finite_and_positive():
     rng = np.random.default_rng(3)
     grid = svm.simulate_deterministic_vol_grid(5, 0.0, 1.0, 500, sigma0=0.2, amplitude=0.1, period=1.0, rng=rng)

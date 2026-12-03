@@ -31,7 +31,7 @@ deadline-triggered pulse construction, so it is implemented directly
 
 Simulation is on a uniform time grid; pulse birth times are snapped to the
 nearest grid point (the paper does not specify a grid resolution for
-numerical work, Section 4 uncertainties).
+numerical work).
 """
 
 from __future__ import annotations
@@ -110,8 +110,7 @@ def pulse_error_constant(H0: float) -> float:
     """C = (2 sqrt(2 pi))^{-1} int_0^1 x^{H0} (1-x)^{-1/2} dx (paper, Section 2.2).
 
     The integral is the Beta function B(H0 + 1, 1/2); evaluated exactly via
-    ``scipy.special.beta`` rather than numerical quadrature (the paper's
-    uncertainties flag this constant as "must be computed numerically").
+    ``scipy.special.beta`` rather than numerical quadrature.
     """
     integral = beta_fn(H0 + 1.0, 0.5)
     return integral / (2.0 * np.sqrt(2.0 * np.pi))
