@@ -1,0 +1,31 @@
+{
+  "experiment": "exp1",
+  "full_config": false,
+  "H": 0.30000000000000004,
+  "H0": 0.45,
+  "n0": 10,
+  "n_max": 150,
+  "n_outer_paths": 250,
+  "n_inner_paths": 800,
+  "D_n_loglog_slope": -0.7541771580917195,
+  "D_n_loglog_slope_expected": -0.8,
+  "D_n_sign_matches_theory": true,
+  "hedge_error_bound_holds_fraction": 0.98,
+  "G_mean": 1.6960096125302337,
+  "G_max": 6.432315083283716,
+  "G_all_finite": true,
+  "Y_terminal_mean": -0.0027225284910316282,
+  "Y_terminal_median": 2.4036626712447422e-05,
+  "Y_terminal_frac_positive": 0.5,
+  "Y_frac_increasing_second_half": 0.584,
+  "validation_n_values": [
+    10,
+    45,
+    80,
+    115,
+    150
+  ],
+  "validation_n_paths": 15,
+  "validation_frac_same_sign_as_asymptotic": 0.8533333333333334,
+  "validation_mean_abs_relative_error": 2.9450647164222046
+}
